@@ -1,0 +1,127 @@
+{
+  "brand": {
+    "name": "Ask Boots",
+    "product": "CAIT Knowledge Library",
+    "tagline": "Your Boots-branded command center for CAIT product, build, pilot, investor, and operating knowledge.",
+    "logoText": "B.",
+    "homeUrl": "https://askboots.com",
+    "primary": "#182848",
+    "accent": "#D4A840",
+    "cyan": "#0CB4EC",
+    "surface": "#F4F6FA"
+  },
+  "library": {
+    "owner": "Boots On The Ground AI",
+    "searchPlaceholder": "Search CAIT docs, proposals, handoffs, PDFs, pilot data...",
+    "sourcePaths": [
+      "amp11",
+      "architecture",
+      "boots-dev-shop",
+      "cait-docs",
+      "images",
+      "notebook-lm",
+      "pilot",
+      "prd-handoffs",
+      "project-status",
+      "security-advisor-supabase-cait.md",
+      "tenants",
+      "user-guides"
+    ],
+    "excludedPaths": [
+      "claude/",
+      "twilio/",
+      "boots-dev-shop/",
+      "cait-conversations/",
+      "amp11/mentoring-job-description/Proposal-Portal-Hub-main/",
+      "boots-dev-shop/PRD-twilio-integration.md",
+      "cait-docs/architecture/overview.mdx",
+      "cait-docs/docs/051026-prep-for-build-terminal-phase-0.md",
+      "cait-docs/docs/051126-claude-terminal-phase-A-preflight.md",
+      "cait-docs/docs/051126-phase-a-terminal-fix.txt",
+      "cait-docs/docs/phase-a-handoff.md",
+      "cait-docs/docs/handoffs/",
+      "cait-docs/docs/magic_link.md",
+      "cait-docs/docs/superpowers/plans/",
+      "cait-docs/guide/quickstart.mdx",
+      "cait-docs/product/pilot-program.mdx",
+      "cait-docs/product/introduction.mdx",
+      "cait-docs/roadmap/overview.mdx",
+      "cait-docs/SETUP.md",
+      "cait-docs/docs/voice-first-mobile-proactive-plan.md",
+      "prd-handoffs/2026-05-29-141728-can-you-help-come-up-with-a-transition-plan-to-re.txt",
+      "prd-handoffs/",
+      "pilot/",
+      "product-cait.worktrees/",
+      "**/*api-key*",
+      "**/*API_KEY*",
+      "**/claude-chat-*",
+      "**/*secret*",
+      "**/*.numbers"
+    ],
+    "pinnedPaths": [
+      "cait-docs/docs/PRD.md",
+      "cait-docs/docs/multi-tenant-architecture.md",
+      "architecture/cait-architecture-overview.md",
+      "project-status/latest-project-status.md",
+      "boots-dev-shop/cait_infosec_playbook.pdf",
+      "amp11/proposals/CAIT_Build_Partnership_Proposal_May2026.md",
+      "pilot/cait-pilot-impact-summary.csv",
+      "user-guides/USER_GUIDE.md"
+    ],
+    "featuredFolders": [
+      "Requirements & PRDs",
+      "Architecture",
+      "Pilot Data",
+      "Proposals & Agreements",
+      "Security & Compliance",
+      "User Guides"
+    ]
+  },
+  "screens": [
+    {
+      "id": "library",
+      "label": "Library",
+      "description": "Browse every indexed CAIT source by folder, format, and recency."
+    },
+    {
+      "id": "collections",
+      "label": "Collections",
+      "description": "Presentation-ready groupings for internal meetings, investor calls, and advisor calls."
+    },
+    {
+      "id": "studio",
+      "label": "Site Studio",
+      "description": "Control the site through JSON, CSS, images, and source files in this repository."
+    }
+  ],
+  "collections": [
+    {
+      "id": "investor-room",
+      "title": "Investor Room",
+      "summary": "Architecture, traction, build status, proposals, and enterprise positioning.",
+      "folders": ["Proposals & Agreements", "Architecture", "Status & Reports", "Intelligence Memory"],
+      "tags": ["investor", "proposal", "architecture"]
+    },
+    {
+      "id": "pilot-ops",
+      "title": "Pilot Ops",
+      "summary": "Pilot program evidence, rosters, signups, impact summaries, and shift workflows.",
+      "folders": ["Pilot Data", "Tenant Knowledge", "User Guides"],
+      "tags": ["pilot", "tenant", "user-guide"]
+    },
+    {
+      "id": "builder-brain",
+      "title": "Builder Brain",
+      "summary": "PRDs, technical specs, handoffs, codemaps, migrations, and implementation plans.",
+      "folders": ["Requirements & PRDs", "Implementation Plans", "Handoffs", "Codemaps", "Boots Dev Shop"],
+      "tags": ["prd", "handoff", "codemap", "migration"]
+    },
+    {
+      "id": "security-desk",
+      "title": "Security Desk",
+      "summary": "Security reviews, Supabase hardening, compliance artifacts, and insurance references.",
+      "folders": ["Security & Compliance", "Architecture", "Amp11 Partner Docs"],
+      "tags": ["security", "supabase", "compliance"]
+    }
+  ]
+}

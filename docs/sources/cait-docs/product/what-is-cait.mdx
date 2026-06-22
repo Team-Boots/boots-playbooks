@@ -1,0 +1,63 @@
+---
+title: "What is CAIT?"
+description: "A plain-English explanation of what CAIT is, what problem it solves, and how it fits into a QSR manager's daily workflow."
+---
+
+## The problem CAIT solves
+
+Every QSR runs on shift handoffs. The outgoing manager scribbles notes — or doesn't — and the incoming manager spends the first 20 minutes of their shift figuring out what broke, what's still open, and what the last crew left behind.
+
+That gap costs operators every single day: in wasted time, in dropped tasks, in team morale, and in decisions made without context.
+
+**CAIT closes that gap.**
+
+## What CAIT actually is
+
+CAIT is a Conversational AI Teammate — a structured AI system that lives inside your shift management workflow and ensures that context, decisions, and open actions travel reliably from shift to shift, manager to manager.
+
+It is **not** a chatbot bolted onto your POS system. It is a production-grade AI system with:
+
+- A structured shift protocol (the [Shift Loop](/product/shift-loop))
+- A real-time sentiment and coaching layer (the [Pulse](/product/pulse))
+- A grounded knowledge engine that answers only from your actual SOPs (the [Knowledge Base](/product/knowledge-base))
+- Full multi-tenant data isolation so your location's data is yours ([Multi-Tenancy](/product/multi-tenant))
+
+## What CAIT is not
+
+<Warning>
+  CAIT is not a scheduling tool, a POS integration, or a customer-facing chatbot. It is an internal operations assistant for QSR managers and their direct reports.
+</Warning>
+
+| CAIT does | CAIT does not |
+|---|---|
+| Capture and carry forward shift context | Replace your scheduling software |
+| Surface real-time team sentiment signals | Manage customer orders or POS data |
+| Answer operational questions from your SOPs | Make HR decisions |
+| Track open actions across shifts | Send customer-facing communications |
+| Generate Day 2, 30, 90 coaching prompts | Replace your GM or DM |
+
+## How a shift with CAIT looks
+
+```
+8:00 AM  |  Incoming manager opens CAIT
+         |  → Read-In: "Here's what the last shift left you"
+         |  → 3 open actions from overnight carried forward
+         |  → Pulse: one team member flagged for follow-up
+
+During   |  Manager asks CAIT: "What's our procedure for temp log failures?"
+shift    |  → Answer grounded in SOP doc uploaded by your org
+         |  → Source cited, no hallucination
+
+3:45 PM  |  Outgoing manager initiates shift close
+         |  → Read-Out: structured summary generated
+         |  → Open actions marked complete or carried
+         |  → Pulse snapshot saved to immutable audit trail
+```
+
+## The underlying technology
+
+CAIT is built on Claude (Anthropic), deployed with a pgvector RAG pipeline, Supabase Postgres with row-level security, and a Next.js interface. Every component is production-grade from day one — no prototype shortcuts.
+
+<Note>
+  Advisors and investors can find the full architecture specification in the [Architecture section](/architecture/overview) (access required).
+</Note>

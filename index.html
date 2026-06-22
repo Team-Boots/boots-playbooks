@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Boots On The Ground AI — Playbook Hub</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
@@ -132,6 +133,40 @@
     position: relative;
   }
 
+  .nav-tools {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .nav-button {
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.08);
+    color: var(--white);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.55rem 0.8rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .nav-button:hover,
+  .nav-button:focus-visible {
+    background: rgba(255,255,255,0.14);
+    border-color: var(--gold);
+    outline: none;
+  }
+
+  .nav-button.primary {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--navy);
+  }
+
   .nav-search input {
     background: rgba(255,255,255,0.08);
     border: 1px solid rgba(255,255,255,0.12);
@@ -187,6 +222,65 @@
     background: #ddd;
   }
 
+  .library-toolbar {
+    background: var(--white);
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0 0 1.5rem;
+    padding: 1rem;
+  }
+
+  .library-toolbar strong {
+    color: var(--navy);
+    display: block;
+    font-size: 0.95rem;
+  }
+
+  .library-toolbar span {
+    color: var(--gray);
+    display: block;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    margin-top: 0.2rem;
+  }
+
+  .toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .action-button {
+    border: 1px solid #D7DEE8;
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--navy);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 800;
+    padding: 0.65rem 0.9rem;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .action-button:hover,
+  .action-button:focus-visible {
+    border-color: var(--blue);
+    box-shadow: 0 4px 14px rgba(27, 42, 74, 0.1);
+    outline: none;
+  }
+
+  .action-button.primary {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
   /* ===== PLAYBOOK GRID ===== */
   .playbook-grid {
     display: grid;
@@ -215,6 +309,40 @@
 
   .playbook-card:hover .card-cover-overlay {
     opacity: 1;
+  }
+
+  .playbook-card.admin-document-card {
+    cursor: default;
+  }
+
+  .admin-document-card .card-cover {
+    height: 150px;
+  }
+
+  .admin-document-card .card-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .admin-document-card .card-actions a,
+  .admin-document-card .card-actions button {
+    border: 1px solid #E3E7EF;
+    border-radius: 8px;
+    background: #F9FAFB;
+    color: var(--navy);
+    cursor: pointer;
+    flex: 1;
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 0.55rem 0.65rem;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .admin-document-card .card-actions button.danger {
+    color: #A43A3A;
   }
 
   .card-cover {
@@ -388,14 +516,99 @@
     text-decoration: none;
   }
 
+  .document-dialog {
+    border: 0;
+    border-radius: 16px;
+    box-shadow: 0 24px 80px rgba(13, 21, 33, 0.28);
+    margin: auto;
+    max-width: 560px;
+    padding: 0;
+    width: calc(100% - 2rem);
+  }
+
+  .document-dialog::backdrop {
+    background: rgba(13, 21, 33, 0.55);
+  }
+
+  .dialog-body {
+    padding: 1.4rem;
+  }
+
+  .dialog-head {
+    align-items: flex-start;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .dialog-head h2 {
+    color: var(--navy);
+    font-size: 1.2rem;
+  }
+
+  .icon-button {
+    border: 1px solid #E3E7EF;
+    border-radius: 8px;
+    background: #F8FAFC;
+    color: var(--navy);
+    cursor: pointer;
+    font: inherit;
+    font-size: 1.1rem;
+    height: 36px;
+    width: 36px;
+  }
+
+  .form-field {
+    display: grid;
+    gap: 0.35rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .form-field label {
+    color: var(--navy);
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  .form-field input,
+  .form-field textarea {
+    border: 1px solid #D7DEE8;
+    border-radius: 8px;
+    font: inherit;
+    padding: 0.7rem 0.8rem;
+    width: 100%;
+  }
+
+  .form-field textarea {
+    min-height: 92px;
+    resize: vertical;
+  }
+
+  .dialog-status {
+    color: var(--gray);
+    font-size: 0.82rem;
+    line-height: 1.45;
+    min-height: 1.2rem;
+  }
+
+  .dialog-status.is-error {
+    color: #A43A3A;
+    font-weight: 700;
+  }
+
   /* ===== RESPONSIVE ===== */
   @media (max-width: 640px) {
     .header-inner { flex-direction: column; text-align: center; }
     .header-text h1 { font-size: 1.4rem; }
     .nav-inner { flex-direction: column; gap: 0.75rem; }
+    .nav-tools { flex-direction: column; width: 100%; }
+    .nav-button, .nav-search, .nav-search input { width: 100%; }
     .playbook-grid { grid-template-columns: 1fr; }
     .nav-search input { width: 100%; }
     .nav-search input:focus { width: 100%; }
+    .library-toolbar { align-items: stretch; flex-direction: column; }
+    .toolbar-actions { flex-direction: column; align-items: stretch; }
   }
 </style>
 </head>
@@ -433,9 +646,13 @@
           <div class="nav-stat-label">Golden Rules</div>
         </div>
       </div>
-      <div class="nav-search">
-        <span class="nav-search-icon">&#128269;</span>
-        <input type="text" placeholder="Search playbooks..." id="search-input" />
+      <div class="nav-tools">
+        <a href="./docs/" class="nav-button">Knowledge Wiki</a>
+        <button type="button" class="nav-button primary" id="open-document-dialog">Add PDF / HTML</button>
+        <div class="nav-search">
+          <span class="nav-search-icon">&#128269;</span>
+          <input type="text" placeholder="Search playbooks..." id="search-input" />
+        </div>
       </div>
     </div>
   </div>
@@ -444,6 +661,18 @@
   <main class="main">
 
     <div class="section-label">Your Playbooks</div>
+
+    <section class="library-toolbar" aria-label="Library management">
+      <div>
+        <strong>Playbooks stay on the home screen. CAIT knowledge lives at /docs.</strong>
+        <span>Add PDF or HTML references here, then manage the deeper wiki in the Knowledge Wiki.</span>
+      </div>
+      <div class="toolbar-actions">
+        <a class="action-button" href="./docs/">Open Knowledge Wiki</a>
+        <a class="action-button" href="https://github.com/Team-Boots/boots-playbooks" target="_blank" rel="noreferrer">GitHub Repo</a>
+        <button type="button" class="action-button primary" id="open-document-dialog-secondary">Add PDF / HTML</button>
+      </div>
+    </section>
 
     <div class="playbook-grid" id="playbook-grid">
 
@@ -750,7 +979,45 @@
 
     </div>
 
+    <section id="added-documents-section" hidden>
+      <div class="section-label">Added Docs</div>
+      <div class="playbook-grid" id="added-documents-grid"></div>
+    </section>
+
   </main>
+
+  <dialog class="document-dialog" id="document-dialog">
+    <form class="dialog-body" id="document-form">
+      <div class="dialog-head">
+        <div>
+          <h2>Add PDF or HTML</h2>
+          <p class="dialog-status">Files commit to GitHub through the protected Vercel API.</p>
+        </div>
+        <button type="button" class="icon-button" id="close-document-dialog" aria-label="Close">×</button>
+      </div>
+      <div class="form-field">
+        <label for="document-title">Title</label>
+        <input id="document-title" name="title" autocomplete="off" required maxlength="120" />
+      </div>
+      <div class="form-field">
+        <label for="document-description">Description</label>
+        <textarea id="document-description" name="description" maxlength="260"></textarea>
+      </div>
+      <div class="form-field">
+        <label for="document-file">PDF or HTML file</label>
+        <input id="document-file" name="file" type="file" accept=".pdf,.html,.htm,application/pdf,text/html" required />
+      </div>
+      <div class="form-field">
+        <label for="document-token">Admin token</label>
+        <input id="document-token" name="token" type="password" autocomplete="current-password" placeholder="Stored only in this browser" />
+      </div>
+      <p class="dialog-status" id="document-status"></p>
+      <div class="toolbar-actions" style="justify-content:flex-end;margin-top:1rem;">
+        <button type="button" class="action-button" id="clear-admin-token">Forget Token</button>
+        <button type="submit" class="action-button primary">Commit Document</button>
+      </div>
+    </form>
+  </dialog>
 
   <!-- FOOTER -->
   <footer class="footer">
@@ -776,6 +1043,7 @@
       });
     });
   </script>
+  <script type="module" src="./assets/playbook-admin.js"></script>
 
 </body>
 </html>

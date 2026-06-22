@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAIT - High Level Architecture | Boots On The Ground AI</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0D1521;
+    color: #FFFFFF;
+    font-family: 'Inter', -apple-system, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+  }
+
+  .slide {
+    width: 1400px;
+    height: 900px;
+    background: #0D1521;
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid rgba(247, 184, 68, 0.15);
+  }
+
+  .slide-header {
+    padding: 36px 48px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .slide-title {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #FFFFFF;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-icon {
+    width: 28px;
+    height: 28px;
+    background: #F7B844;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    color: #0D1521;
+  }
+
+  .brand-text {
+    font-size: 13px;
+    font-weight: 700;
+    color: #F7B844;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .canvas {
+    position: absolute;
+    top: 110px;
+    left: 48px;
+    right: 48px;
+    bottom: 48px;
+  }
+
+  .canvas::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .box {
+    position: absolute;
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: all 0.2s ease;
+    min-width: 140px;
+    z-index: 2;
+  }
+
+  .box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+
+  .box .label {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .box .sublabel {
+    font-size: 10px;
+    font-weight: 500;
+    opacity: 0.7;
+    line-height: 1.2;
+  }
+
+  /* Compute / Services - white */
+  .compute {
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.04);
+    color: #FFFFFF;
+  }
+
+  /* AI / LLM - gold */
+  .ai-layer {
+    border: 2px solid #F7B844;
+    background: rgba(247, 184, 68, 0.06);
+    color: #F7B844;
+  }
+  .ai-layer .sublabel { color: rgba(247, 184, 68, 0.7); }
+
+  /* Storage - teal */
+  .storage {
+    border: 2px solid #4ECDC4;
+    background: rgba(78, 205, 196, 0.06);
+    color: #4ECDC4;
+  }
+  .storage .sublabel { color: rgba(78, 205, 196, 0.7); }
+
+  /* Client apps */
+  .client {
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.02);
+    color: rgba(255, 255, 255, 0.9);
+  }
+  .client .sublabel { color: rgba(255, 255, 255, 0.5); }
+
+  /* Delivery - coral */
+  .delivery {
+    border: 2px solid #FF6B6B;
+    background: rgba(255, 107, 107, 0.06);
+    color: #FF6B6B;
+  }
+  .delivery .sublabel { color: rgba(255, 107, 107, 0.7); }
+
+  .connections {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .connections line, .connections path {
+    stroke: rgba(247, 184, 68, 0.35);
+    stroke-width: 1.5;
+    fill: none;
+  }
+
+  .connections .arrow {
+    fill: rgba(247, 184, 68, 0.5);
+  }
+
+  .flow-label {
+    position: absolute;
+    font-size: 9px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.45);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    z-index: 3;
+  }
+
+  .legend {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    border: 2px dashed rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 5;
+  }
+
+  .legend-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.6);
+    letter-spacing: 0.5px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .legend-swatch {
+    width: 36px;
+    height: 18px;
+    border-radius: 4px;
+    border: 2px solid;
+    flex-shrink: 0;
+  }
+
+  .swatch-compute { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.04); }
+  .swatch-ai { border-color: #F7B844; background: rgba(247,184,68,0.06); }
+  .swatch-storage { border-color: #4ECDC4; background: rgba(78,205,196,0.06); }
+  .swatch-delivery { border-color: #FF6B6B; background: rgba(255,107,107,0.06); }
+  .swatch-client { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.02); }
+
+  .device-icon {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 2px;
+    opacity: 0.8;
+  }
+
+  .project-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(247, 184, 68, 0.12);
+    border: 1px solid rgba(247, 184, 68, 0.3);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #F7B844;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  /* PostgreSQL icon */
+  .pg-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 2px;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+  <!-- Header -->
+  <div class="slide-header">
+    <div>
+      <div class="slide-title">High Level Architecture</div>
+      <div class="project-badge">CAIT &mdash; AI-Powered Nudge &amp; Engagement Platform</div>
+    </div>
+    <div class="brand">
+      <div class="brand-icon">B</div>
+      <div class="brand-text">Boots On The Ground AI</div>
+    </div>
+  </div>
+
+  <!-- Canvas -->
+  <div class="canvas">
+
+    <!-- SVG Connections -->
+    <svg class="connections" viewBox="0 0 1304 700" preserveAspectRatio="none">
+      <defs>
+        <marker id="arrowGold" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" class="arrow"/>
+        </marker>
+      </defs>
+
+      <!-- Event Queue → Signal Engine -->
+      <line x1="190" y1="60" x2="300" y2="60" marker-end="url(#arrowGold)" />
+
+      <!-- Signal Engine → PostgreSQL -->
+      <line x1="450" y1="60" x2="560" y2="60" marker-end="url(#arrowGold)" />
+
+      <!-- PostgreSQL → Nudge Composer -->
+      <line x1="680" y1="80" x2="780" y2="150" marker-end="url(#arrowGold)" />
+
+      <!-- PostgreSQL reads/stores nudges -->
+      <line x1="680" y1="30" x2="890" y2="30" stroke="rgba(247,184,68,0.2)" />
+      <line x1="890" y1="30" x2="890" y2="130" marker-end="url(#arrowGold)" stroke="rgba(247,184,68,0.2)" />
+
+      <!-- API Gateway → Chat Service area -->
+      <line x1="250" y1="240" x2="300" y2="175" marker-end="url(#arrowGold)" />
+
+      <!-- API Gateway → Documents Storage -->
+      <line x1="250" y1="280" x2="430" y2="350" marker-end="url(#arrowGold)" />
+
+      <!-- Documents → RAG Knowledge Base -->
+      <line x1="540" y1="370" x2="640" y2="370" marker-end="url(#arrowGold)" />
+
+      <!-- RAG → Nudge Composer -->
+      <line x1="760" y1="340" x2="835" y2="240" marker-end="url(#arrowGold)" />
+
+      <!-- Nudge Composer → Review Queue -->
+      <line x1="890" y1="240" x2="890" y2="320" marker-end="url(#arrowGold)" />
+
+      <!-- Review Queue → Delivery -->
+      <line x1="830" y1="380" x2="640" y2="480" marker-end="url(#arrowGold)" stroke="rgba(255,107,107,0.35)" />
+
+      <!-- Admin → API Gateway -->
+      <line x1="100" y1="430" x2="180" y2="320" marker-end="url(#arrowGold)" />
+
+      <!-- Manager App → API Gateway -->
+      <line x1="280" y1="430" x2="240" y2="320" marker-end="url(#arrowGold)" />
+
+      <!-- Signal Engine → PostgreSQL label line -->
+
+    </svg>
+
+    <!-- ===== TOP ROW: Signal Processing Pipeline ===== -->
+
+    <!-- Event Queue -->
+    <div class="box compute" style="left: 50px; top: 30px; width: 160px; height: 65px;">
+      <span class="label">Event Queue</span>
+      <span class="sublabel">Cloud Tasks / Pub-Sub<br/>Incoming Signals</span>
+    </div>
+
+    <!-- Signal Engine -->
+    <div class="box compute" style="left: 280px; top: 30px; width: 185px; height: 65px;">
+      <span class="label">Signal Engine</span>
+      <span class="sublabel">Cloud Run &mdash; Process<br/>& Classify Events</span>
+    </div>
+
+    <!-- PostgreSQL (center hub) -->
+    <div class="box storage" style="left: 535px; top: 20px; width: 175px; height: 85px;">
+      <svg class="pg-icon" viewBox="0 0 24 24" fill="none" stroke="#4ECDC4" stroke-width="1.5">
+        <ellipse cx="12" cy="6" rx="8" ry="3" />
+        <path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6" />
+        <path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
+      </svg>
+      <span class="label">PostgreSQL</span>
+      <span class="sublabel">Supabase &mdash; Signals,<br/>Nudges, Users, State</span>
+    </div>
+
+    <!-- Flow labels - top row -->
+    <div class="flow-label" style="left: 210px; top: 42px;">Enqueue</div>
+    <div class="flow-label" style="left: 475px; top: 42px;">Store signal</div>
+    <div class="flow-label" style="left: 720px; top: 20px;">Store nudge / read signals</div>
+
+    <!-- ===== MIDDLE: AI Layer ===== -->
+
+    <!-- Nudge Composer (LLM) -->
+    <div class="box ai-layer" style="left: 770px; top: 130px; width: 240px; height: 110px;">
+      <span class="label">Nudge Composer</span>
+      <span class="sublabel">Gemini / Claude LLM<br/>+ Prompt Engineering<br/>+ Guardrails</span>
+    </div>
+
+    <!-- ===== API Gateway ===== -->
+    <div class="box compute" style="left: 100px; top: 220px; width: 230px; height: 75px;">
+      <span class="label">API Gateway</span>
+      <span class="sublabel">Supabase Edge Functions<br/>REST + Auth + RLS</span>
+    </div>
+
+    <!-- ===== STORAGE ROW ===== -->
+
+    <!-- Document Storage -->
+    <div class="box storage" style="left: 395px; top: 330px; width: 170px; height: 70px;">
+      <span class="label">Documents</span>
+      <span class="sublabel">Supabase Storage<br/>Policies, Templates</span>
+    </div>
+
+    <!-- RAG Knowledge Base -->
+    <div class="box ai-layer" style="left: 620px; top: 330px; width: 195px; height: 70px;">
+      <span class="label">RAG Knowledge Base</span>
+      <span class="sublabel">Pinecone &mdash; Vector Index<br/>& Semantic Search</span>
+    </div>
+
+    <!-- Review Queue (HITL) -->
+    <div class="box compute" style="left: 800px; top: 330px; width: 190px; height: 70px;">
+      <span class="label">Review Queue</span>
+      <span class="sublabel">Human-in-the-Loop<br/>Approval Pipeline</span>
+    </div>
+
+    <!-- Flow labels - middle -->
+    <div class="flow-label" style="left: 710px; top: 145px;">Read context</div>
+    <div class="flow-label" style="left: 570px; top: 350px;">Index docs</div>
+    <div class="flow-label" style="left: 770px; top: 300px;">Retrieve context</div>
+    <div class="flow-label" style="left: 870px; top: 280px;">Draft nudge</div>
+
+    <!-- ===== DELIVERY LAYER ===== -->
+
+    <!-- Delivery Channel -->
+    <div class="box delivery" style="left: 490px; top: 460px; width: 210px; height: 75px;">
+      <span class="label">Delivery</span>
+      <span class="sublabel">Twilio SMS &bull; Firebase Push<br/>&bull; Email (SendGrid)</span>
+    </div>
+
+    <div class="flow-label" style="left: 755px; top: 410px;">Approved nudge</div>
+
+    <!-- ===== CLIENT APPS (bottom-left) ===== -->
+
+    <!-- Admin -->
+    <div class="box client" style="left: 30px; top: 430px; width: 140px; height: 100px;">
+      <svg class="device-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="2" y="3" width="20" height="14" rx="2" />
+        <line x1="8" y1="21" x2="16" y2="21" />
+        <line x1="12" y1="17" x2="12" y2="21" />
+      </svg>
+      <span class="label">Admin</span>
+      <span class="sublabel">Web Dashboard</span>
+    </div>
+
+    <!-- Managers App -->
+    <div class="box client" style="left: 200px; top: 430px; width: 160px; height: 100px;">
+      <svg class="device-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="5" y="1" width="14" height="22" rx="3" />
+        <line x1="12" y1="18" x2="12" y2="18.01" stroke-width="2" stroke-linecap="round" />
+        <path d="M9 6h6M9 9h4" stroke-width="1" />
+      </svg>
+      <span class="label">Managers App</span>
+      <span class="sublabel">Mobile Review<br/>& Approval</span>
+    </div>
+
+    <div class="flow-label" style="left: 55px; top: 395px;">HTTPS</div>
+    <div class="flow-label" style="left: 238px; top: 395px;">HTTPS</div>
+
+    <!-- Legend -->
+    <div class="legend">
+      <div class="legend-title">Legend:</div>
+      <div class="legend-item">
+        <div class="legend-swatch swatch-compute"></div>
+        <span style="color: rgba(255,255,255,0.7);">Compute / Services</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-swatch swatch-ai"></div>
+        <span style="color: #F7B844;">AI / LLM Layer</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-swatch swatch-storage"></div>
+        <span style="color: #4ECDC4;">Storage Layer</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-swatch swatch-delivery"></div>
+        <span style="color: #FF6B6B;">Delivery Channel</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-swatch swatch-client"></div>
+        <span style="color: rgba(255,255,255,0.5);">Client Apps</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

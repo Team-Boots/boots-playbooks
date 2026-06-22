@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAIT MVP Proposal | Boots Technology</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    :root {
+      --midnight: #0D1251;
+      --midnight-light: #1a2066;
+      --gold: #F7B844;
+      --gold-light: #f9c76a;
+      --white: #ffffff;
+      --gray: #a0a5c0;
+      --success: #22c55e;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--midnight);
+      color: var(--white);
+      line-height: 1.6;
+    }
+
+    .slide {
+      min-height: 100vh;
+      padding: 60px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-bottom: 1px solid rgba(247, 184, 68, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(247, 184, 68, 0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Title Slide */
+    .slide-title {
+      text-align: center;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .logo {
+      width: 120px;
+      height: 120px;
+      border-radius: 24px;
+      margin-bottom: 40px;
+      border: 3px solid var(--gold);
+      object-fit: cover;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 1.5rem;
+      color: var(--gray);
+      margin-bottom: 40px;
+      font-weight: 400;
+    }
+
+    .meta {
+      font-size: 1rem;
+      color: var(--gray);
+    }
+
+    .meta span {
+      color: var(--gold);
+    }
+
+    /* Section Headers */
+    h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 40px;
+      color: var(--white);
+    }
+
+    h2 .number {
+      color: var(--gold);
+      margin-right: 16px;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      color: var(--gold);
+    }
+
+    /* Content */
+    p {
+      font-size: 1.25rem;
+      color: var(--gray);
+      margin-bottom: 24px;
+      max-width: 800px;
+    }
+
+    .lead {
+      font-size: 1.5rem;
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+    }
+
+    th {
+      text-align: left;
+      padding: 16px 20px;
+      background: var(--midnight-light);
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      color: var(--white);
+      font-size: 1rem;
+    }
+
+    tr:hover td {
+      background: rgba(247, 184, 68, 0.05);
+    }
+
+    /* Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin: 32px 0;
+    }
+
+    .card {
+      background: var(--midnight-light);
+      border: 1px solid rgba(247, 184, 68, 0.2);
+      border-radius: 16px;
+      padding: 32px;
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(247, 184, 68, 0.2);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+
+    .card h4 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--white);
+    }
+
+    .card p {
+      font-size: 1rem;
+      margin-bottom: 0;
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      margin: 40px 0;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 4rem;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .stat-label {
+      font-size: 1rem;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Lists */
+    ul {
+      list-style: none;
+      margin: 24px 0;
+    }
+
+    li {
+      padding: 12px 0;
+      padding-left: 32px;
+      position: relative;
+      font-size: 1.1rem;
+      color: var(--white);
+    }
+
+    li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    /* Highlight Box */
+    .highlight {
+      background: linear-gradient(135deg, rgba(247, 184, 68, 0.15) 0%, rgba(247, 184, 68, 0.05) 100%);
+      border: 1px solid rgba(247, 184, 68, 0.3);
+      border-radius: 16px;
+      padding: 32px;
+      margin: 32px 0;
+    }
+
+    .highlight h4 {
+      color: var(--gold);
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+    }
+
+    /* Timeline */
+    .timeline {
+      margin: 40px 0;
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 32px;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 24px;
+      top: 48px;
+      bottom: -32px;
+      width: 2px;
+      background: rgba(247, 184, 68, 0.3);
+    }
+
+    .timeline-item:last-child::before {
+      display: none;
+    }
+
+    .timeline-dot {
+      width: 48px;
+      height: 48px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--midnight);
+      flex-shrink: 0;
+      margin-right: 24px;
+    }
+
+    .timeline-content h4 {
+      font-size: 1.25rem;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .timeline-content p {
+      font-size: 1rem;
+      margin-bottom: 0;
+    }
+
+    /* Price */
+    .price-box {
+      text-align: center;
+      padding: 60px;
+      background: linear-gradient(135deg, var(--midnight-light) 0%, var(--midnight) 100%);
+      border: 2px solid var(--gold);
+      border-radius: 24px;
+      margin: 40px auto;
+      max-width: 500px;
+    }
+
+    .price-value {
+      font-size: 5rem;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .price-label {
+      font-size: 1.25rem;
+      color: var(--gray);
+      margin-top: 16px;
+    }
+
+    .price-compare {
+      font-size: 1rem;
+      color: var(--success);
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* Footer */
+    .slide-footer {
+      position: absolute;
+      bottom: 24px;
+      left: 80px;
+      right: 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.875rem;
+      color: var(--gray);
+    }
+
+    .page-number {
+      color: var(--gold);
+    }
+
+    /* Demo Link */
+    .demo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--gold);
+      color: var(--midnight);
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      text-decoration: none;
+      margin-top: 24px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .demo-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(247, 184, 68, 0.3);
+    }
+
+    /* Two Column */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    /* Screenshot */
+    .screenshot {
+      border-radius: 16px;
+      border: 2px solid rgba(247, 184, 68, 0.3);
+      max-width: 100%;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+    }
+
+    /* Print Styles */
+    @media print {
+      .slide {
+        page-break-after: always;
+        min-height: 100vh;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .slide {
+        padding: 40px 24px;
+      }
+      h1 {
+        font-size: 2.5rem;
+      }
+      h2 {
+        font-size: 2rem;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Slide 1: Title -->
+  <section class="slide slide-title">
+    <img src="https://images.squarespace-cdn.com/content/v1/6883878c16a82a488e4bbeda/67a0c2ac-b383-4e49-9eee-dce9909fbbbf/bootsphoneadmin.jpeg?format=500w" alt="Boots Technology" class="logo">
+    <h1>CAIT MVP Proposal</h1>
+    <p class="subtitle">AI Companion for Frontline Retention & Manager Enablement</p>
+    <p class="meta">Prepared for <span>Amp11</span> | February 2026</p>
+  </section>
+
+  <!-- Slide 2: The Difference -->
+  <section class="slide">
+    <h2><span class="number">01</span>The Difference</h2>
+    <p class="lead">We didn't just write a proposal. We built the product.</p>
+    <p>While others submit documents, we submit a working demo that proves our technical capability and deep understanding of your vision.</p>
+
+    <a href="https://cait-demo.vercel.app" target="_blank" class="demo-link">
+      View Live Demo →
+    </a>
+
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-value">8</div>
+        <div class="stat-label">Weeks to MVP</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">$15K</div>
+        <div class="stat-label">Total Investment</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">25%</div>
+        <div class="stat-label">Cost Savings</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">Live</div>
+        <div class="stat-label">Demo Today</div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Boots Technology</span>
+      <span class="page-number">01</span>
+    </div>
+  </section>
+
+  <!-- Slide 3: What We've Built -->
+  <section class="slide">
+    <h2><span class="number">02</span>What We've Built</h2>
+    <p class="lead">A complete working prototype of the CAIT platform.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h4>My Day Dashboard</h4>
+        <p>Restaurant context, quick stats, priority action items with visual urgency indicators.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💬</div>
+        <h4>Talk to CAIT</h4>
+        <p>Conversational AI with voice input, context-aware responses, and note-taking.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">👥</div>
+        <h4>Team Management</h4>
+        <p>Full roster with profiles, tenure timelines, status tracking, and CAIT insights.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📡</div>
+        <h4>Shift Hub</h4>
+        <p>Manager communication, shift handoffs, and CAIT-generated summaries.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📈</div>
+        <h4>Shift Pulse</h4>
+        <p>Radar visualization of shift health metrics and team sentiment analysis.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚙️</div>
+        <h4>Admin Portal</h4>
+        <p>Team management, action creation, settings, and knowledge base uploads.</p>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Boots Technology</span>
+      <span class="page-number">02</span>
+    </div>
+  </section>
+
+  <!-- Slide 4: Core Requirements -->
+  <section class="slide">
+    <h2><span class="number">03</span>Core Requirements</h2>
+    <p class="lead">Meeting every functional requirement with proven implementation.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Requirement</th>
+          <th>How CAIT Delivers</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Signal Synthesis</strong></td>
+          <td>Unified dashboard with team health indicators from multiple data sources</td>
+          <td style="color: var(--success);">✓ Demo Ready</td>
+        </tr>
+        <tr>
+          <td><strong>Vibe Normalization</strong></td>
+          <td>Plain-language CAIT insights with confidence levels</td>
+          <td style="color: var(--success);">✓ Demo Ready</td>
+        </tr>
+        <tr>
+          <td><strong>Timely Nudges</strong></td>
+          <td>Priority-ranked action items with due dates and talking points</td>
+          <td style="color: var(--success);">✓ Demo Ready</td>
+        </tr>
+        <tr>
+          <td><strong>Guidance Connection</strong></td>
+          <td>Coaching scripts, suggested approaches, knowledge base integration</td>
+          <td style="color: var(--success);">✓ Demo Ready</td>
+        </tr>
+        <tr>
+          <td><strong>Simplicity</strong></td>
+          <td>Mobile-first, glanceable, designed for managers on their feet</td>
+          <td style="color: var(--success);">✓ Demo Ready</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="slide-footer">
+      <span>Boots Technology</span>
+      <span class="page-number">03</span>
+    </div>
+  </section>
+
+  <!-- Slide 5: Technology Stack -->
+  <section class="slide">
+    <h2><span class="number">04</span>Technology Stack</h2>
+    <p class="lead">Modern, serverless, cost-efficient architecture.</p>
+
+    <div class="two-col">
+      <div>
+        <table>
+          <thead>
+            <tr>
+              <th>Layer</th>
+              <th>Technology</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Frontend</td>
+              <td>Next.js 14 (App Router)</td>
+            </tr>
+            <tr>
+              <td>Styling</td>
+              <td>Tailwind CSS + Framer Motion</td>
+            </tr>
+            <tr>
+              <td>AI Integration</td>
+              <td>Anthropic Claude API</td>
+            </tr>
+            <tr>
+              <td>Hosting</td>
+              <td>Vercel (Serverless)</td>
+            </tr>
+            <tr>
+              <td>Database</td>
+              <td>PostgreSQL + pgvector</td>
+            </tr>
+            <tr>
+              <td>File Storage</td>
+              <td>Vercel Blob</td>
+            </tr>
+            <tr>
+              <td>Auth</td>
+              <td>NextAuth.js / Clerk</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="highlight">
+          <h4>Why Serverless?</h4>
+          <ul>
+            <li>No servers to manage</li>
+            <li>Auto-scaling built in</li>
+            <li>Pay only for usage</li>
+            <li>Zero DevOps overhead</li>
+            <li>Global edge deployment</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Boots Technology</span>
+      <span class="page-number">04</span>
+    </div>
+  </section>
+
+  <!-- Slide 6: AI Architecture -->
+  <section class="slide">
+    <h2><span class="number">05</span>AI Architecture</h2>
+    <p class="lead">Claude-powered conversational intelligence with RAG.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">🧠</div>
+        <h4>Claude 3.5 Sonnet</h4>
+        <p>Primary model for nuanced, empathetic responses about team members and situations.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📚</div>
+        <h4>Knowledge Base (RAG)</h4>
+        <p>Upload policies, handbooks, and training materials. CAIT references them contextually.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎯</div>
+        <h4>Context Injection</h4>
+        <p>Full team roster, pulse data, and action history in every conversation.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💡</div>
+        <h4>Explainability</h4>
+        <p>"Here's why I'm suggesting this..." transparency in every recommendation.</p>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <h4>Prompt Architecture</h4>
+      <p style="font-family: monospace; font-size: 1rem; color: var(--white);">
+        System Context → Signal Detection → Response Generation → Explanation Layer
+      </p>
+    </div>
+
+    <div class="slide-footer">
+      <span>Boots Technology</span>
+      <span class="page-number">05</span>
+    </div>
+  </section>
+
+  <!-- Slide 7: Timeline -->
+  <section class="slide">
+    <h2><span class="number">06</span>8-Week Timeline</h2>
+    <p class="lead">Accelerated delivery because the foundation already exists.</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot">1-2</div>
+        <div class="timeline-content">
+          <h4>Foundation</h4>
+          <p>Database setup, authentication, core API routes, CI/CD pipeline</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">3-4</div>
+        <div class="timeline-content">
+          <h4>Data & Intelligence</h4>
+          <p>Signal detection, pulse analysis, knowledge base, vector embeddings</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">5</div>
+        <div class="timeline-content">
+          <h4>Pilot Release</h4>
+          <p>Deploy to test location, collect feedback, iterate</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">6-7</div>
+        <div class="timeline-content">
+          <h4>Polish & Harden</h4>
+          <p>Notifications, real-time messaging, performance, security audit</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">8</div>
+        <div class="timeline-content">
+          <h4>MVP Launch</h4>
+          <p>Production deployment, documentation, knowledge transfer</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Boots Technology</span>
+      <span class="page-number">06</span>
+    </div>
+  </section>
+
+  <!-- Slide 8: Investment -->
+  <section class="slide">
+    <h2><span class="number">07</span>Investment</h2>
+    <p class="lead">Reduced cost. Faster delivery. Working proof.</p>
+
+    <div class="price-box">
+      <div class="price-value">$15,000</div>
+      <div class="price-label">MVP Development</div>
+      <div class="price-compare">25% less than typical proposals ($20K+)</div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Milestone</th>
+          <th>Timing</th>
+          <th>Payment</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Contract Signing</td>
+          <td>Week 1</td>
+          <td>$4,000 (27%)</td>
+        </tr>
+        <tr>
+          <td>Pilot-Ready</td>
+          <td>Week 5</td>
+          <td>$5,500 (37%)</td>
+        </tr>
+        <tr>
+          <td>MVP Launch</td>
+          <td>Week 8</td>
+          <td>$5,500 (36%)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="slide-footer">
+      <span>Boots Technology</span>
+      <span class="page-number">07</span>
+    </div>
+  </section>
+
+  <!-- Slide 9: Ongoing Costs -->
+  <section class="slide">
+    <h2><span class="number">08</span>Ongoing Infrastructure</h2>
+    <p class="lead">Serverless = pay only for what you use.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th>Monthly Cost</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Vercel Pro</td>
+          <td>$20</td>
+          <td>Hosting, auto-scaling</td>
+        </tr>
+        <tr>
+          <td>Vercel Postgres</td>
+          <td>$0-25</td>
+          <td>Usage-based</td>
+        </tr>
+        <tr>
+          <td>Vercel Blob</td>
+          <td>$0-5</td>
+          <td>Document storage</td>
+        </tr>
+        <tr>
+          <td>Anthropic Claude</td>
+          <td>$50-200</td>
+          <td>AI conversations</td>
+        </tr>
+        <tr style="background: var(--midnight-light);">
+          <td><strong>Total</strong></td>
+          <td><strong style="color: var(--gold);">$70-250/mo</strong></td>
+          <td>Per location, scales with usage</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="highlight">
+      <h4>Post-MVP Support</h4>
+      <p>Optional retainer: $3,000-6,000/month for ongoing development, maintenance, and feature expansion.</p>
+    </div>
+
+    <div class="slide-footer">
+      <span>Boots Technology</span>
+      <span class="page-number">08</span>
+    </div>
+  </section>
+
+  <!-- Slide 10: What's Included -->
+  <section class="slide">
+    <h2><span class="number">09</span>What's Included</h2>
+
+    <div class="two-col">
+      <div>
+        <h3>Development</h3>
+        <ul>
+          <li>Full frontend development</li>
+          <li>Backend API implementation</li>
+          <li>Claude AI integration</li>
+          <li>RAG knowledge base system</li>
+          <li>Real-time shift communication</li>
+          <li>Admin portal & settings</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Delivery</h3>
+        <ul>
+          <li>Production infrastructure setup</li>
+          <li>Database design & implementation</li>
+          <li>Testing (unit, integration, E2E)</li>
+          <li>2-week post-launch support</li>
+          <li>Full documentation</li>
+          <li>Knowledge transfer sessions</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <h4>IP & Ownership</h4>
+      <p><strong>All intellectual property exclusively owned by Amp11.</strong> Source code, database schemas, prompt engineering, design assets, and documentation. Boots Technology retains no rights.</p>
+    </div>
+
+    <div class="slide-footer">
+      <span>Boots Technology</span>
+      <span class="page-number">09</span>
+    </div>
+  </section>
+
+  <!-- Slide 11: Why Boots -->
+  <section class="slide">
+    <h2><span class="number">10</span>Why Boots Technology</h2>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">✅</div>
+        <h4>Proof Over Promises</h4>
+        <p>Working demo today, not just a proposal document. See it, touch it, believe it.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h4>Faster Delivery</h4>
+        <p>8 weeks vs. 10+ weeks. Foundation already built, momentum already established.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💰</div>
+        <h4>Lower Cost</h4>
+        <p>$15K vs. $20K+. Serverless infrastructure means lower ongoing costs too.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🚀</div>
+        <h4>Modern Stack</h4>
+        <p>Next.js, Vercel, Claude. Easier to maintain, hire for, and extend.</p>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Boots Technology</span>
+      <span class="page-number">10</span>
+    </div>
+  </section>
+
+  <!-- Slide 12: Next Steps -->
+  <section class="slide slide-title">
+    <h1>Let's Build This</h1>
+    <p class="subtitle">The future of frontline retention starts now.</p>
+
+    <div class="card-grid" style="max-width: 800px; margin: 40px auto;">
+      <div class="card" style="text-align: center;">
+        <div class="card-icon" style="margin: 0 auto 20px;">1</div>
+        <h4>Review Demo</h4>
+        <p>cait-demo.vercel.app</p>
+      </div>
+      <div class="card" style="text-align: center;">
+        <div class="card-icon" style="margin: 0 auto 20px;">2</div>
+        <h4>Schedule Call</h4>
+        <p>Discuss questions</p>
+      </div>
+      <div class="card" style="text-align: center;">
+        <div class="card-icon" style="margin: 0 auto 20px;">3</div>
+        <h4>Sign & Start</h4>
+        <p>Week 1 kickoff</p>
+      </div>
+    </div>
+
+    <div style="margin-top: 60px;">
+      <p class="meta" style="font-size: 1.25rem;"><strong style="color: var(--gold);">Boots Technology</strong></p>
+      <p class="meta">Damara Carlentine</p>
+      <p class="meta">[Your Email] | [Your Phone]</p>
+    </div>
+
+    <div class="slide-footer">
+      <span>Boots Technology</span>
+      <span class="page-number">11</span>
+    </div>
+  </section>
+
+</body>
+</html>

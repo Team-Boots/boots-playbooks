@@ -1,0 +1,16 @@
+6-05-26 Outstanding issues:
+
+1.  FIXED:  One thing I want to flag now so it's not a surprise during QA: the Edit form's "Save Changes" button is still a mock (setTimeout + confetti — it doesn't persist name/role/status edits). Only the avatar persists.  That's the pre-existing "PR 4" work, separate from this fix — want me to wire up the Edit Save to actually persist as the immediate follow-up after this lands? 
+
+2.  OPEN: [browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+
+3.  OPEN:  The model 'claude-sonnet-4-20250514' is deprecated and will reach end-of-life on June 15th, 2026.  Please migrate to a newer model. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+4.  OPEN:  chat: failed to persist messages null value in column "kb_citation_ids" of relation "messages" violates not-null constraint
+
+ 1. ⏰ Model EOL — urgent. claude-sonnet-4-20250514 reaches end-of-life June 15 — that's ~9 days out, so this one's genuinely time-boxed. One-line swap in
+  chat/route.ts (verify the replacement model ID before committing).
+  2. 🐞 Message persistence is silently broken — the real find. That kb_citation_ids NOT-NULL error means nothing is saving to the messages table right now — the user
+  row in the insert omits the column. Chat keeps working (silent-skip policy), but conversations + the platform oversight transcripts aren't being recorded. Data
+  loss, not cosmetic. Likely a one-line app-side fix (kb_citation_ids: [] on the user row).
+  3. 🎨 scroll-behavior attribute — cosmetic, data-scroll-behavior="smooth" on <html>. Lowest priority.

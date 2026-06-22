@@ -1,0 +1,277 @@
+
+<h2 class="sr-only">Entity Relationship Diagram — Boots on the Ground AI platform database schema showing 13 tables across 7 domains with foreign key relationships</h2>
+
+<div id="erd" style="background:#0f172a;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;min-height:100%;display:flex;flex-direction:column;overflow:hidden;">
+
+  <!-- Header -->
+  <div style="padding:14px 20px 10px;border-bottom:1px solid rgba(255,255,255,.10);display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;justify-content:space-between;">
+    <div>
+      <div style="font-size:15px;font-weight:700;color:#f8fafc;letter-spacing:-.2px;">Boots On The Ground AI — Database Schema</div>
+      <div style="font-size:10.5px;color:#475569;margin-top:3px;">PostgreSQL + pgvector &nbsp;·&nbsp; 13 tables &nbsp;·&nbsp; 7 domains</div>
+    </div>
+    <div id="legend-pills" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;"></div>
+  </div>
+
+  <!-- Key legend -->
+  <div style="padding:7px 20px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;flex-wrap:wrap;gap:14px;">
+    <span style="font-size:10px;color:#94a3b8;display:flex;align-items:center;gap:4px;"><span style="color:#fbbf24;">🔑</span> Primary Key</span>
+    <span style="font-size:10px;color:#94a3b8;display:flex;align-items:center;gap:4px;"><span style="color:#7dd3fc;font-size:13px;">→</span> Foreign Key</span>
+    <span style="font-size:10px;color:#94a3b8;display:flex;align-items:center;gap:4px;"><span style="color:#94a3b8;">◆</span> Non-nullable</span>
+    <span style="font-size:10px;color:#94a3b8;display:flex;align-items:center;gap:4px;"><span style="color:#475569;">◇</span> Nullable</span>
+  </div>
+
+  <!-- Canvas -->
+  <div style="flex:1;overflow:auto;">
+    <div id="canvas" style="position:relative;width:1520px;height:1210px;">
+      <svg id="svg-lines" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible;"></svg>
+      <div id="tables-layer" style="position:absolute;inset:0;z-index:2;"></div>
+    </div>
+  </div>
+
+</div>
+
+<style>
+#erd * { box-sizing:border-box; }
+.tc {
+  position:absolute;width:215px;
+  background:#1e293b;border-radius:9px;overflow:hidden;
+  box-shadow:0 4px 18px rgba(0,0,0,.55);
+  border:1px solid rgba(255,255,255,.08);
+}
+.th {
+  padding:9px 12px;display:flex;align-items:center;gap:7px;
+  background:var(--c);
+}
+.th .tname { font-size:11px;font-weight:700;color:#fff;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+.tb { padding:3px 0 6px; }
+.tr { display:flex;align-items:center;gap:5px;padding:2.5px 10px;font-size:10.5px; }
+.ci { width:13px;text-align:center;font-size:9.5px;flex-shrink:0;line-height:1; }
+.cn { flex:1;color:#cbd5e1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+.cn.pk { color:#fbbf24;font-weight:600; }
+.cn.fk { color:#7dd3fc; }
+.ct { color:#475569;font-size:9px;flex-shrink:0; }
+.tdv { height:1px;background:rgba(255,255,255,.05);margin:3px 8px; }
+</style>
+
+<script>
+(function(){
+
+const C = {
+  identity:'#6366f1', brand:'#ec4899', location:'#0ea5e9',
+  team:'#10b981', docs:'#f59e0b', shifts:'#8b5cf6', audit:'#64748b'
+};
+
+const DOMAIN_LABELS = {
+  identity:'Identity', brand:'Brand', location:'Location',
+  team:'Team', docs:'Documents', shifts:'Shifts', audit:'Audit'
+};
+
+// Legend pills
+const legendDiv = document.getElementById('legend-pills');
+Object.entries(DOMAIN_LABELS).forEach(([k,label]) => {
+  const c = C[k];
+  const s = document.createElement('span');
+  s.style.cssText = `display:inline-flex;align-items:center;gap:5px;font-size:10px;color:${c};background:${c}18;border:1px solid ${c}38;border-radius:4px;padding:3px 9px;font-weight:600;letter-spacing:.2px;`;
+  s.innerHTML = `<span style="width:6px;height:6px;border-radius:50%;background:${c};display:inline-block;flex-shrink:0;"></span>${label}`;
+  legendDiv.appendChild(s);
+});
+
+// P=PK, F=FK, N=not-null, '?'=nullable
+const TABLES = [
+  { id:'organizations', x:655, y:20, d:'identity', cols:[
+    ['id','uuid','P'],['name','text','N'],['slug','text','N'],
+    ['status','text','N'],['created_at','timestamptz','N'],['updated_at','timestamptz','N']
+  ]},
+  { id:'brands', x:30, y:220, d:'brand', cols:[
+    ['id','uuid','P'],['org_id','uuid','F'],['name','text','N'],['slug','text','N'],
+    ['brand_family','text','?'],['colors','jsonb','?'],['logo_url','text','?'],
+    ['favicon_url','text','?'],['product_tagline','text','?'],
+    ['chat_prompt_addendum','text','?'],['created_at','timestamptz','N'],['updated_at','timestamptz','N']
+  ]},
+  { id:'locations', x:305, y:220, d:'location', cols:[
+    ['id','uuid','P'],['org_id','uuid','F'],['brand_id','uuid','F'],
+    ['name','text','N'],['address','text','?'],['timezone','text','N'],
+    ['gm_name','text','?'],['created_at','timestamptz','N'],
+    ['updated_at','timestamptz','N'],['slug','text','?']
+  ]},
+  { id:'org_members', x:880, y:220, d:'identity', cols:[
+    ['id','uuid','P'],['org_id','uuid','F'],['user_id','uuid','F'],
+    ['role','text','N'],['created_at','timestamptz','N']
+  ]},
+  { id:'pending_invitations', x:1260, y:220, d:'identity', cols:[
+    ['id','uuid','P'],['org_id','uuid','F'],['email','text','N'],
+    ['role','text','N'],['token','text','N'],['expires_at','timestamptz','N'],
+    ['accepted_at','timestamptz','?'],['created_by','uuid','?'],['created_at','timestamptz','N']
+  ]},
+  { id:'audit_events', x:880, y:540, d:'audit', cols:[
+    ['id','uuid','P'],['org_id','uuid','F'],['user_id','uuid','F'],
+    ['event_type','text','N'],['resource_type','text','?'],
+    ['resource_id','uuid','?'],['metadata','jsonb','?'],['created_at','timestamptz','N']
+  ]},
+  { id:'team_members', x:30, y:540, d:'team', cols:[
+    ['id','uuid','P'],['location_id','uuid','F'],['name','text','N'],
+    ['role','text','N'],['status','text','N'],['start_date','date','?'],
+    ['skills','text','?'],['notes','text','?'],['next_check_in','date','?'],
+    ['created_at','timestamptz','N'],['updated_at','timestamptz','N'],['avatar_url','text','?']
+  ]},
+  { id:'documents', x:305, y:540, d:'docs', cols:[
+    ['id','uuid','P'],['location_id','uuid','F'],['uploaded_by','uuid','F'],
+    ['name','text','N'],['size_bytes','int8','?'],['mime_type','text','?'],
+    ['created_at','timestamptz','N'],['category','text','?']
+  ]},
+  { id:'read_outs', x:580, y:540, d:'shifts', cols:[
+    ['id','uuid','P'],['location_id','uuid','F'],['submitted_by','uuid','F'],
+    ['shift_date','date','N'],['shift_type','text','N'],['incidents','text','?'],
+    ['follow_ups','text','?'],['staffing_notes','text','?'],
+    ['next_manager_flags','text','?'],['raw_transcript','text','?'],
+    ['created_at','timestamptz','N']
+  ]},
+  { id:'read_ins', x:580, y:880, d:'shifts', cols:[
+    ['id','uuid','P'],['location_id','uuid','F'],['generated_for','uuid','F'],
+    ['shift_date','date','N'],['shift_type','text','N'],
+    ['prior_read_out_id','uuid','?'],['briefing_payload','jsonb','?'],
+    ['generated_at','timestamptz','N']
+  ]},
+  { id:'action_items', x:30, y:880, d:'team', cols:[
+    ['id','uuid','P'],['location_id','uuid','F'],['team_member_id','uuid','F'],
+    ['type','text','N'],['priority','text','N'],['title','text','N'],
+    ['description','text','?'],['due_date','date','?'],['completed','bool','N'],
+    ['completed_at','timestamptz','?'],['created_at','timestamptz','N'],['updated_at','timestamptz','N']
+  ]},
+  { id:'pulse_checks', x:305, y:880, d:'team', cols:[
+    ['id','uuid','P'],['location_id','uuid','F'],['team_member_id','uuid','F'],
+    ['sentiment','text','?'],['response','text','?'],['flags','text','?'],
+    ['check_date','date','N'],['created_at','timestamptz','N']
+  ]},
+  { id:'document_chunks', x:880, y:880, d:'docs', cols:[
+    ['id','uuid','P'],['document_id','uuid','F'],['location_id','uuid','F'],
+    ['chunk_index','int4','N'],['content','text','N'],
+    ['embedding','vector','?'],['created_at','timestamptz','N']
+  ]},
+];
+
+const RELS = [
+  ['brands','organizations'],['locations','organizations'],['locations','brands'],
+  ['org_members','organizations'],['pending_invitations','organizations'],
+  ['audit_events','organizations'],
+  ['team_members','locations'],['documents','locations'],['read_outs','locations'],
+  ['read_ins','locations'],['action_items','locations'],['pulse_checks','locations'],
+  ['document_chunks','documents'],['document_chunks','locations'],
+  ['action_items','team_members'],['pulse_checks','team_members'],
+  ['read_ins','read_outs'],
+];
+
+// Render table cards
+const layer = document.getElementById('tables-layer');
+const cardHeight = {};
+
+TABLES.forEach(t => {
+  const color = C[t.d];
+  const el = document.createElement('div');
+  el.className = 'tc';
+  el.id = 'tc_' + t.id;
+  el.style.cssText = `left:${t.x}px;top:${t.y}px;--c:${color};`;
+
+  const rows = t.cols.map(([n, tp, f]) => {
+    const isPK = f === 'P', isFK = f === 'F', isNull = f === '?';
+    const icon = isPK
+      ? `<span style="color:#fbbf24;">🔑</span>`
+      : isFK
+        ? `<span style="color:#7dd3fc;font-size:12px;line-height:1;">→</span>`
+        : isNull
+          ? `<span style="color:#475569;">◇</span>`
+          : `<span style="color:#64748b;">◆</span>`;
+    const cls = isPK ? 'pk' : isFK ? 'fk' : '';
+    return `<div class="tr"><span class="ci">${icon}</span><span class="cn ${cls}">${n}</span><span class="ct">${tp}</span></div>`;
+  }).join('');
+
+  // Divider after PK section
+  const divided = rows.replace('</div><div class="tr"><span class="ci"><span style="color:#64748b;">◆</span>', '</div><div class="tdv"></div><div class="tr"><span class="ci"><span style="color:#64748b;">◆</span>');
+
+  el.innerHTML = `
+    <div class="th">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="flex-shrink:0;opacity:.9">
+        <rect x="1" y="1" width="10" height="10" rx="1.5" stroke="white" stroke-width="1.2"/>
+        <line x1="1" y1="4.5" x2="11" y2="4.5" stroke="white" stroke-width="1"/>
+        <line x1="5" y1="4.5" x2="5" y2="11" stroke="white" stroke-width="1"/>
+      </svg>
+      <span class="tname">${t.id}</span>
+    </div>
+    <div class="tb">${rows}</div>`;
+  layer.appendChild(el);
+});
+
+// Draw lines after layout
+requestAnimationFrame(() => requestAnimationFrame(() => {
+  const svg = document.getElementById('svg-lines');
+  const defs = document.createElementNS('http://www.w3.org/2000/svg','defs');
+
+  // One arrowhead marker per color
+  const usedColors = new Set(RELS.map(([f]) => TABLES.find(t=>t.id===f).d));
+  usedColors.forEach(d => {
+    const c = C[d];
+    const m = document.createElementNS('http://www.w3.org/2000/svg','marker');
+    m.setAttribute('id', 'arr-'+d);
+    m.setAttribute('markerWidth','6');m.setAttribute('markerHeight','6');
+    m.setAttribute('refX','5');m.setAttribute('refY','3');
+    m.setAttribute('orient','auto');
+    const p = document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('d','M0,0 L0,6 L6,3 Z');
+    p.setAttribute('fill', c);
+    p.setAttribute('fill-opacity','0.6');
+    m.appendChild(p);
+    defs.appendChild(m);
+  });
+  svg.appendChild(defs);
+
+  function getBox(id) {
+    const el = document.getElementById('tc_'+id);
+    const l = parseInt(el.style.left), t = parseInt(el.style.top);
+    const w = el.offsetWidth, h = el.offsetHeight;
+    return { l, t, r:l+w, b:t+h, cx:l+w/2, cy:t+h/2, w, h };
+  }
+
+  RELS.forEach(([fromId, toId]) => {
+    const f = getBox(fromId);
+    const t = getBox(toId);
+    const domain = TABLES.find(tb=>tb.id===fromId).d;
+    const color = C[domain];
+
+    const dx = t.cx - f.cx;
+    const dy = t.cy - f.cy;
+
+    let x1, y1, x2, y2, cp1x, cp1y, cp2x, cp2y;
+
+    if (Math.abs(dx) >= Math.abs(dy)) {
+      if (dx > 0) { x1=f.r; y1=f.cy; x2=t.l; y2=t.cy; }
+      else         { x1=f.l; y1=f.cy; x2=t.r; y2=t.cy; }
+      const bend = Math.min(Math.abs(dx)*0.45, 120);
+      cp1x = x1 + Math.sign(dx)*bend; cp1y = y1;
+      cp2x = x2 - Math.sign(dx)*bend; cp2y = y2;
+    } else {
+      if (dy > 0) { x1=f.cx; y1=f.b; x2=t.cx; y2=t.t; }
+      else         { x1=f.cx; y1=f.t; x2=t.cx; y2=t.b; }
+      const bend = Math.min(Math.abs(dy)*0.45, 100);
+      cp1x = x1; cp1y = y1 + Math.sign(dy)*bend;
+      cp2x = x2; cp2y = y2 - Math.sign(dy)*bend;
+    }
+
+    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d', `M${x1},${y1} C${cp1x},${cp1y} ${cp2x},${cp2y} ${x2},${y2}`);
+    path.setAttribute('stroke', color);
+    path.setAttribute('stroke-width', '1.5');
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke-opacity', '0.38');
+    path.setAttribute('marker-end', `url(#arr-${domain})`);
+    svg.appendChild(path);
+
+    // dot at source
+    const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    dot.setAttribute('cx', x1); dot.setAttribute('cy', y1); dot.setAttribute('r', '2.5');
+    dot.setAttribute('fill', color); dot.setAttribute('fill-opacity', '0.55');
+    svg.appendChild(dot);
+  });
+}));
+
+})();
+</script>

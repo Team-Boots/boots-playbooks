@@ -1,51 +1,41 @@
-# Boots Playbooks
+# Boots Playbooks 
 
-Static Ask Boots playbook hub with a CAIT knowledge wiki at `/docs`.
+**Boots On The Ground AI — Founder, AI Applied Software Engineer · 25 years experience building enterprise agentic AI systems**
 
-## Screens
+[bootsagentai.com](https://bootsagentai.com)
 
-- `/` is the public playbook command center.
-- `/docs/` is the CAIT knowledge wiki with Markdown, Mermaid diagrams, PDFs, images, decks, and source citation controls.
+Everything here is written to be used at the keyboard: plain English first, commands you can copy, and the judgment calls made explicit — what to build first, what to refuse, and how to prove it works before it ships.
 
-## Admin Uploads
+The rule underneath all of it: **build the system that judges the agent, watches it, stops it, and hands it over — before you give the model tools.**
 
-The home screen can add PDF and HTML references through the protected Vercel API at `/api/documents`.
+## Playbooks
 
-Required Vercel environment variables:
+- Boots Platform Playbook
+- Boots Proposal System Playbook
+- Boots Claude Mastery Playbook
+- Boots Claude Model Selection Playbook
+- Books Docker Playbook
+- Boots Fly.io Playbook
+- Boots GitHub Playbook
+- Boots Playwright Testing Playbook
+- Boots Sentry Playbook
+- Boots Terminal Buddy Playbook
+- Boots Terminal Commands Playbook
+- Boots Token Management Playbook
 
-```text
-PLAYBOOKS_ADMIN_TOKEN
-GITHUB_CONTENT_TOKEN
-GITHUB_OWNER=Team-Boots
-GITHUB_REPO=boots-playbooks
-GITHUB_BRANCH=main
-```
 
-`GITHUB_CONTENT_TOKEN` must be a GitHub token with contents read/write access to this repository. Do not expose it in browser code.
 
-The browser only stores `PLAYBOOKS_ADMIN_TOKEN` locally after an admin enters it.
+## About
 
-## Local Checks
+I'm Damara Carlentine, founder of Boots On The Ground AI, LLC (Woman-Owned Small Business certified). 25 years building enterprise systems, most recently AI: I led backend technology for McHire, the conversational AI hiring platform used across 14,000 McDonald's restaurants (application time 20 minutes → 2), and built a production conversational AI teammate for quick-service restaurant managers as a solo operator — 107 merged PRs and 48 migrations in seven weeks, directing AI coding tools under written specs and human review before anything went live. Registered AWS Partner (APN) · Registered Tier 1 Partner, Claude Partner Network.
 
-```bash
-npm test
-python3 -m http.server 4175 --bind 127.0.0.1
-```
+I direct agents 80/20 and own the judgment. This repo is the public shelf of how.
 
-Open:
+## License
 
-```text
-http://127.0.0.1:4175/
-http://127.0.0.1:4175/docs/
-```
+Content is licensed under [CC BY 4.0](LICENSE) — use it, share it, build on it; keep the attribution attached.
 
-## Deploy
+---
 
-This repo is linked to the Vercel project:
-
-```text
-teamboots-8d5ed70b/boots-playbooks
-prj_LLXxEf7rcLFbJFiOZ55zBCZmKByB
-```
-
-Push to `main` to update `askboots.com`.
+*Boots On The Ground AI · [bootsagentai.com](https://bootsagentai.com)*
+Cheers 
